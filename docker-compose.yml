@@ -1,0 +1,18 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: medtrack
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: mypassword
+    ports:
+      - "5433:5432"
+
+  web:
+    #build the image from the Dockerfile in my project
+    build: .
+    ports:
+      - "8000:8000"
+    #start the web service after the db service is ready
+    depends_on:
+      - db
